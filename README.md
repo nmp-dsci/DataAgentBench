@@ -9,6 +9,13 @@ the agent build (plan `.lavish/s01_agent-blueprint.html`), one Claude Agent SDK
 analyst that answers the 54 questions over the same data re-hosted in Postgres,
 judged by the same validators, with every run and trace on the central MLflow.
 
+**Result: the agent scores 90.4% Pass@1** (`v8_sql`, 48 of 54 answers, one trial), up from 44.0% for `v0`.
+Two things moved it: optimisation rounds that rewrite the prompts from failed questions, and a
+change of model from Haiku 4.5 to Opus 5.5. The model changes gained more than the rounds did.
+The score is in-sample: from
+round 4 the optimiser reads the errors on all 54 questions, as the leaderboard's tuned entries do. The
+[case study](https://nmp-dsci.github.io/projects/dataagentbench/) has the full breakdown.
+
 ## 1 · What it shows — 54 questions, every one with gold, and who has beaten them
 
 DAB's leaderboard set is 54 natural-language questions over 12 datasets, each
